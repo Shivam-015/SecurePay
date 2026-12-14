@@ -1,0 +1,10 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Page not found | SecurePay{% endblock %}
+{% block content %}
+<section class="error-page">
+  <p class="error-code">Error 404</p>
+  <h1>That page does not exist.</h1>
+  <p>The address may have a typo, or the contract, service or invoice was removed. Check the link, or go back to a page you know.</p>
+  <div class="error-actions"><a class="primary-button" href="{% url 'accounts:home' %}">Go to the home page</a><a class="text-button" href="{% url 'marketplace:gig_list' %}">Browse services</a></div>
+</section>
+{% endblock %}

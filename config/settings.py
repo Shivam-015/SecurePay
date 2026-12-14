@@ -94,6 +94,7 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'notifications.context_processors.unread_notification_count',
                 'messaging.context_processors.unread_message_count',
+                'accounts.context_processors.email_verification',
             ],
         },
     },

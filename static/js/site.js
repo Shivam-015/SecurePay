@@ -16,6 +16,23 @@
     });
   }
 
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const siteNav = document.getElementById('site-nav');
+  if (navToggle && siteNav) {
+    const setNav = (open) => {
+      siteNav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? 'Close' : 'Menu';
+    };
+    navToggle.addEventListener('click', () => setNav(!siteNav.classList.contains('is-open')));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+  }
+
   document.querySelector('[data-back-to-top]')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
