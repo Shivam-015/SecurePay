@@ -1,4 +1,5 @@
 {% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
 {% block title %}Dispute, {{ dispute.contract.title }} | SecurePay{% endblock %}
 {% block content %}
 <section class="dispute-detail-page"><a class="back-link" href="{% url 'contracts:contract_detail' pk=dispute.contract_id %}">Back to contract</a><header class="dispute-detail-heading"><div><h1>{{ dispute.milestone.title }}</h1><p>{{ dispute.contract.title }}, opened by {{ dispute.opened_by.display_name }}</p></div><span class="contract-list-status status-{{ dispute.status }}">{{ dispute.get_status_display }}</span></header>

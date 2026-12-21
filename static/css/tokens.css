@@ -1,21 +1,57 @@
 :root {
   color-scheme: light;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
-  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(96% 0.009 82); --color-paper-2: oklch(92% 0.012 82); --color-paper-3: oklch(87.5% 0.014 80);
-  --color-plate: oklch(99.5% 0.003 82);
-  --color-ink: oklch(16% 0.006 60); --color-ink-2: oklch(27% 0.006 60); --color-muted: oklch(46% 0.01 60);
-  --color-rule: oklch(81% 0.012 80);
-  --color-accent: oklch(53% 0.15 38); --color-accent-soft: oklch(91% 0.035 45); --color-accent-ink: oklch(99.5% 0.003 82); --color-focus: oklch(50% 0.16 38);
-  --font-display: "Syne", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 2px;
-  --shadow-card: 14px 14px 0 var(--color-paper-3); --shadow-card-hover: 14px 14px 0 var(--color-ink);
-  --tracking-display: -0.025em; --display-weight: 700;
+
+  /* palette from the SecurePay Bridge Ledger design */
+  --cream: #F3F6F2;
+  --ivory: #FAFDF9;
+  --mist: #E4ECE5;
+  --sand: #E8DFC5;
+  --forest: #143627;
+  --forest-deep: #0D241A;
+  --sage: #3E6B52;
+  --sage-soft: #5E8A70;
+  --ink: #12231B;
+  --muted: #425A4D;
+  --rule: #CBD8CE;
+
+  /* semantic states */
+  --emerald: #0E6B4E;  --emerald-tint: #DCF5EC;
+  --amber: #92400E;    --amber-tint: #FEF3C7;
+  --cobalt: #1E40AF;   --cobalt-tint: #DBEAFE;
+  --crimson: #991B1B;  --crimson-tint: #FEE2E2;
+
+  /* gradients */
+  --stage: linear-gradient(180deg, #0D241A 0%, #153129 24%, #233B2E 48%, #4A5D4C 68%, #D7D8C8 87%, #F3F6F2 100%);
+  --ledger-card: linear-gradient(135deg, #2B3D2C 0%, #183529 50%, #0E2219 100%);
+  --ledger-head: linear-gradient(90deg, #364833 0%, #1F3D2E 50%, #13291F 100%);
+  --table-head: linear-gradient(90deg, #233728 0%, #173326 50%, #0E2219 100%);
+  --role-moss: linear-gradient(135deg, #1C3E38 0%, #173329 50%, #0E2219 100%);
+  --role-sand: linear-gradient(135deg, #32432F 0%, #1C3629 50%, #0F231A 100%);
+  --role-amber: linear-gradient(135deg, #3B3C2B 0%, #223428 50%, #10221A 100%);
+
+  /* fonts */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --font-icons: "Material Symbols Outlined";
+
+  /* spacing, 4px base */
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px;
+
+  /* type scale */
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.5rem; --text-3xl: 1.875rem;
+  --text-hero: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  --figure: 1.875rem;
+
+  /* shape and rhythm */
+  --radius-sm: 8px; --radius: 12px; --radius-lg: 16px; --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 120ms; --dur-short: 200ms;
+  --container: 1220px; --gutter: 32px;
+  --control-h: 44px;
+  --shadow-card: 0 1px 2px rgb(13 36 26 / 0.06);
+  --shadow-float: 0 18px 40px rgb(13 36 26 / 0.22);
+  --z-nav: 300; --z-toast: 500;
 }
+
+@media (max-width: 40rem) { :root { --gutter: 16px; } }

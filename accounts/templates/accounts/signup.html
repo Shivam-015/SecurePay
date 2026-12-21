@@ -1,9 +1,9 @@
 {% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
 {% block title %}Create an account | SecurePay{% endblock %}
 {% block content %}
 <section class="auth-layout signup-layout">
-  <div class="auth-aside"><h1>Sign up and<br>agree your<br>first project.</h1><p>Choose whether you hire or offer services. Clients send contract proposals with milestones, and freelancers accept or decline them.</p></div>
-  <div class="auth-panel"><h2>Create your account</h2><p class="form-subtitle">Name, e-mail address, role and a password.</p>
+  <div class="auth-panel"><h1>Create your account</h1><p class="form-subtitle">Name, e-mail address, role and a password.</p>
     <form method="post" class="account-form" novalidate>{% csrf_token %}
       {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
       <div class="field"><label for="id_display_name">Your name</label>{{ form.display_name }}{% for error in form.display_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>

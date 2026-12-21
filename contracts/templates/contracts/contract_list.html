@@ -1,13 +1,22 @@
 {% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
 {% block title %}Your contracts | SecurePay{% endblock %}
 {% block content %}
 <section class="contracts-page">
-  <div class="contracts-page-heading"><h1>Work, in writing.</h1><p>Keep every proposal and agreed project close at hand.</p></div>
-  {% if contracts %}<div class="contract-list">{% for contract in contracts %}
-    <a class="contract-list-card" href="{% url 'contracts:contract_detail' pk=contract.pk %}">
-      <div class="contract-list-main"><span class="contract-list-status status-{{ contract.status }}">{{ contract.get_status_display }}</span><h2>{{ contract.title }}</h2><p>{% if request.user == contract.client %}With {{ contract.freelancer.display_name }}{% else %}With {{ contract.client.display_name }}{% endif %}{% if contract.gig %}<span>, {{ contract.gig.category.name }}</span>{% endif %}</p></div>
-      <div class="contract-list-meta"><strong>{{ contract.currency }} {{ contract.total_amount|floatformat:2 }}</strong><small>{{ contract.milestones.count }} planned milestone{{ contract.milestones.count|pluralize }}</small></div>
-    </a>
-  {% endfor %}</div>{% else %}<div class="contracts-empty"><span class="empty-rule" aria-hidden="true"></span><h2>No proposals yet.</h2><p>When you start a project from a service listing, the proposal and its milestone plan will live here.</p><a class="primary-button" href="{% url 'marketplace:gig_list' %}">Explore services</a></div>{% endif %}
+  <div class="contracts-page-heading"><div><h1>My contracts</h1><p>Track proposals and milestones, review submitted work, and open each contract's ledger.</p></div><a class="primary-button" href="{% url 'marketplace:gig_list' %}"><span class="icon" aria-hidden="true">add</span>New contract from marketplace</a></div>
+  {% if contracts %}<div class="table-card"><div class="table-scroll"><table class="data-table">
+    <caption class="visually-hidden">Your contracts</caption>
+    <thead><tr><th scope="col">Contract ID</th><th scope="col">Project and party</th><th scope="col">Milestones</th><th scope="col">Status</th><th scope="col" class="num-cell">Total (demo)</th><th scope="col" class="num-cell">Action</th></tr></thead>
+    <tbody>{% for contract in contracts %}
+      <tr>
+        <td class="id-cell">CON-{{ contract.proposed_at|date:'Y' }}-{{ contract.pk|stringformat:'04d' }}</td>
+        <td class="title-cell"><a href="{% url 'contracts:contract_detail' pk=contract.pk %}">{{ contract.title }}</a><small>{% if request.user == contract.client %}Freelancer: {{ contract.freelancer.display_name }}{% else %}Client: {{ contract.client.display_name }}{% endif %}{% if contract.gig %}, {{ contract.gig.category.name }}{% endif %}</small></td>
+        <td>{{ contract.milestones.count }} planned milestone{{ contract.milestones.count|pluralize }}</td>
+        <td><span class="contract-list-status status-{{ contract.status }}">{{ contract.get_status_display }}</span></td>
+        <td class="num-cell">{{ contract.currency }} {{ contract.total_amount|floatformat:2 }}</td>
+        <td class="num-cell"><a class="outline-button" href="{% url 'contracts:contract_detail' pk=contract.pk %}">Open</a></td>
+      </tr>{% endfor %}
+    </tbody></table></div></div>
+  {% else %}<div class="contracts-empty"><span class="empty-rule" aria-hidden="true"></span><h2>No proposals yet.</h2><p>When you start a project from a service listing, the proposal and its milestone plan will live here.</p><a class="primary-button" href="{% url 'marketplace:gig_list' %}">Explore services</a></div>{% endif %}
 </section>
 {% endblock %}

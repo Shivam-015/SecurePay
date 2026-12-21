@@ -1,4 +1,5 @@
 {% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
 {% block title %}Demo risk review | SecurePay{% endblock %}
 {% block content %}
 <section class="risk-page"><header class="risk-heading"><div><h1>Review the patterns.</h1><p>These simple rules inspect simulated milestone funding activity. They are educational signals, not proof of fraud and never block a user.</p></div><div class="risk-open-count"><strong>{{ open_count }}</strong><small>Open signals</small></div></header>

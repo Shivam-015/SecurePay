@@ -1,7 +1,12 @@
 {% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
 {% block title %}Invoices | SecurePay{% endblock %}
 {% block content %}
-<section class="invoices-page"><header class="invoices-heading"><div><h1>Invoices,<br>clearly noted.</h1><p>These are printable records for the demo milestone workflow. They are not tax invoices or proof of real payment.</p></div></header>
-  {% if invoices %}<div class="invoice-list">{% for invoice in invoices %}<a class="invoice-row" href="{% url 'invoices:invoice_detail' number=invoice.number %}"><span class="invoice-mark" aria-hidden="true">#</span><span><b>{{ invoice.number }}</b><small>{{ invoice.contract.title }}, {{ invoice.issued_at|date:'M j, Y' }}</small></span><strong>{{ invoice.currency }} {{ invoice.amount|floatformat:2 }}</strong></a>{% endfor %}</div>{% else %}<div class="notifications-empty"><span class="empty-rule" aria-hidden="true"></span><h2>No invoices yet.</h2><p>A demo invoice will appear after a client approves and marks a milestone released.</p><a class="primary-button" href="{% url 'contracts:contract_list' %}">View contracts</a></div>{% endif %}
+<section class="invoices-page"><header class="invoices-heading"><div><h1>Invoices and demo records</h1><p>Printable records for the demo milestone workflow. They are not tax invoices or proof of real payment.</p></div></header>
+  {% if invoices %}<div class="table-card"><div class="table-scroll"><table class="data-table">
+    <caption class="visually-hidden">Simulated invoices</caption>
+    <thead><tr><th scope="col">Receipt ID</th><th scope="col">Contract</th><th scope="col">Date</th><th scope="col" class="num-cell">Amount (demo)</th><th scope="col" class="num-cell">Record</th></tr></thead>
+    <tbody>{% for invoice in invoices %}<tr><td class="id-cell">{{ invoice.number }}</td><td class="title-cell"><a href="{% url 'invoices:invoice_detail' number=invoice.number %}">{{ invoice.contract.title }}</a><small>{{ invoice.description }}</small></td><td>{{ invoice.issued_at|date:'M j, Y' }}</td><td class="num-cell">{{ invoice.currency }} {{ invoice.amount|floatformat:2 }}</td><td class="num-cell"><a class="outline-button" href="{% url 'invoices:invoice_detail' number=invoice.number %}">Open</a></td></tr>{% endfor %}</tbody>
+  </table></div></div>{% else %}<div class="notifications-empty"><span class="empty-rule" aria-hidden="true"></span><h2>No invoices yet.</h2><p>A demo invoice will appear after a client approves and marks a milestone released.</p><a class="primary-button" href="{% url 'contracts:contract_list' %}">View contracts</a></div>{% endif %}
 </section>
 {% endblock %}

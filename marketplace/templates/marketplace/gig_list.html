@@ -1,9 +1,10 @@
 {% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
 {% block title %}Explore independent services | SecurePay{% endblock %}
 {% block content %}
 <section class="marketplace-page">
   <div class="market-hero">
-    <div><h1>Find the right<br>kind of help.</h1><p>Browse services from freelancers, filter by category and price, then propose a contract to the one that fits.</p></div>
+    <div><h1>Service marketplace</h1><p>Select a service to review its scope and propose a milestone contract.</p></div>
   </div>
   <form method="get" class="filter-panel">
     <div class="search-field"><label class="visually-hidden" for="id_q">Search services</label>{{ filter_form.q }}<button class="search-submit" type="submit"><span class="search-lens" aria-hidden="true"></span><span>Search</span></button></div>
