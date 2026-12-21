@@ -100,7 +100,7 @@ class Milestone(models.Model):
         ]
 
     def __str__(self):
-        return f'{self.contract.title} — {self.sequence}. {self.title}'
+        return f'{self.contract.title} - {self.sequence}. {self.title}'
 
 
 def submission_upload_to(instance, filename):
@@ -130,4 +130,4 @@ class Submission(models.Model):
         constraints = [models.UniqueConstraint(fields=('milestone', 'version'), name='submission_milestone_version_unique')]
 
     def __str__(self):
-        return f'{self.milestone} — submission {self.version}'
+        return f'{self.milestone} - submission {self.version}'

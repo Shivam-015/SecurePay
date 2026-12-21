@@ -1,26 +1,62 @@
 {% extends 'accounts/base.html' %}
-{% block title %}SecurePay — work, with trust{% endblock %}
-{% block content %}
-<section class="hero hero-editorial">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT WORK, CLEARLY AGREED</p>
-    <h1>Good work.<br><em>Clear terms.</em><br>Fair payments.</h1>
-    <p class="hero-intro">A calmer place to agree on the work, break it into milestones, and keep every decision in view.</p>
-    <div class="hero-actions">
-      <a class="primary-button" href="{% url 'marketplace:gig_list' %}">Explore services <span aria-hidden="true">↗</span></a>
-      <a class="text-button" href="{% url 'accounts:signup' %}">Working on a project? <span>Join SecurePay</span></a>
+{% load static %}
+{% block title %}SecurePay | Clear terms for independent work{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block stage_class %}stage{% endblock %}
+{% block hero %}
+<section class="hero">
+  <img class="hero-image" src="{% static 'img/bridge-hero.jpg' %}" width="1376" height="768" alt="" fetchpriority="high">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Bridge client and freelancer <span>with a verifiable record</span></h1>
+      <p class="hero-intro">Put scope, price and dates into one contract, deliver one milestone at a time, and keep a history both sides can check and download.</p>
+    </div>
+    <div class="hero-anchors">
+      <div class="hero-anchor-copy">
+        <p class="hero-tag"><span class="icon" aria-hidden="true">verified</span><span>SecurePay Ledger</span></p>
+        <p>Every agreed step is written to a SHA-256 chain. Demo payments only, no real money moves.</p>
+        <div class="hero-actions">
+          <a class="light-button" href="{% url 'marketplace:gig_list' %}">Browse services</a>
+          <a class="hero-link" href="{% url 'accounts:signup' %}">Create an account</a>
+        </div>
+      </div>
+      <a class="hero-sample" href="#ledger">
+        <div class="hero-sample-head"><span class="hero-sample-id">CON-2026-0142</span><span class="verified-pill"><span class="icon" aria-hidden="true">verified</span>Verified</span></div>
+        <p>Sample contract, illustrative values only. Agreement fingerprint and event chain match.</p>
+        <span class="hero-sample-link">Inspect sample ledger</span>
+      </a>
     </div>
   </div>
 </section>
-
-<section class="intro-strip"><span class="strip-label">BUILT FOR INDEPENDENT WORK</span><div class="strip-items"><span>Design</span><i></i><span>Writing</span><i></i><span>Development</span></div></section>
-
-<section class="principles">
-  <div><p class="eyebrow">A little more certainty</p><h2>Good work needs<br><em>room to happen.</em></h2></div>
-  <div class="principle-card"><span class="principle-index">01 / AGREE</span><h3>Start on the same page.</h3><p>Make the scope, timeline, and payment terms clear before anyone gets to work.</p></div>
-  <div class="principle-card"><span class="principle-index">02 / MAKE</span><h3>Move one milestone at a time.</h3><p>Keep delivery and feedback tied to manageable, well-defined pieces of work.</p></div>
-  <div class="principle-card"><span class="principle-index">03 / VERIFY</span><h3>Keep a history you can check.</h3><p>SecurePay fingerprints the agreed scope and milestone plan, then links project events into a verifiable history you can download.</p></div>
+{% endblock %}
+{% block content %}
+<section class="home-ledger" id="ledger">
+  <div class="home-ledger-copy">
+    <h2>Every step of a contract is written to a chain you can check.</h2>
+    <p>When a proposal is created, SecurePay fingerprints the parties, scope, terms, total and milestones with SHA-256. Each later event, such as acceptance, funding, delivery and release, is linked to the one before it. Either party can verify the chain and download it as a JSON evidence record.</p>
+    <p class="home-ledger-limit">This check confirms whether stored contract history was altered after recording. It is not a digital signature or an independent timestamp.</p>
+  </div>
+  <figure class="home-ledger-sample">
+    <figcaption>Example contract, illustrative values only</figcaption>
+    <ol>
+      <li><b>Proposal created</b><span>Agreement fingerprint 7c1e9a40…</span></li>
+      <li><b>Proposal accepted</b><span>Accepted plan matches the fingerprint</span></li>
+      <li><b>Milestone 1 funded (demo)</b><span>INR 5,000.00, simulated record</span></li>
+      <li><b>Delivery v1 submitted</b><span>Event hash 3fa2c8d1…</span></li>
+      <li><b>Milestone 1 released (demo)</b><span>Invoice issued</span></li>
+    </ol>
+    <p class="home-ledger-verdict">Agreement fingerprint and event chain verified.</p>
+  </figure>
 </section>
 
-<section class="closing-band"><div><p class="eyebrow">The first step is a conversation</p><h2>Make the work.<br><em>Keep the trust.</em></h2></div><a class="light-button" href="{% url 'accounts:signup' %}">Create your account <span aria-hidden="true">↗</span></a></section>
+<section class="home-roles">
+  <div class="home-roles-head"><h2>Built for every party in the contract</h2><p>Each role sees only the actions that belong to it.</p></div>
+  <div class="home-roles-grid">
+    <article class="role-card"><span class="role-tag">Client</span><h3>Hire with milestones</h3><p>Find a service, propose a contract with amounts and target dates, record demo funding, then approve each delivery or ask for changes.</p></article>
+    <article class="role-card"><span class="role-tag">Freelancer</span><h3>Deliver in versions</h3><p>Publish a service, accept or decline proposals, and submit text, a link or a file for each milestone. Collect reviews and demo invoices as contracts complete.</p></article>
+    <article class="role-card"><span class="role-tag">Staff reviewer</span><h3>Resolve disputes</h3><p>When delivery and agreement do not match, staff review the case with the contract record and close it with a written decision.</p></article>
+  </div>
+</section>
+
+<section class="closing-band"><div><h2>Write it down. Deliver it. Verify it.</h2></div><a class="primary-button" href="{% url 'accounts:signup' %}">Create your account</a></section>
 {% endblock %}

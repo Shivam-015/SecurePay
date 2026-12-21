@@ -1,9 +1,10 @@
 {% extends 'accounts/base.html' %}
-{% block title %}Explore independent services — SecurePay{% endblock %}
+{% block stage_class %}stage{% endblock %}
+{% block title %}Explore independent services | SecurePay{% endblock %}
 {% block content %}
 <section class="marketplace-page">
   <div class="market-hero">
-    <div><p class="eyebrow"><span class="eyebrow-dot"></span> THE INDEPENDENT WORK MARKETPLACE</p><h1>Find the right<br><em>kind of help.</em></h1><p>Thoughtful work, clearly described. Explore services from independent people across disciplines.</p></div>
+    <div><h1>Service marketplace</h1><p>Select a service to review its scope and propose a milestone contract.</p></div>
   </div>
   <form method="get" class="filter-panel">
     <div class="search-field"><label class="visually-hidden" for="id_q">Search services</label>{{ filter_form.q }}<button class="search-submit" type="submit"><span class="search-lens" aria-hidden="true"></span><span>Search</span></button></div>
@@ -16,7 +17,7 @@
     </div>
     {% if filter_form.non_field_errors %}<p class="filter-error">{{ filter_form.non_field_errors }}</p>{% endif %}
   </form>
-  <div class="market-results-head"><p><span class="result-count">{{ page_obj.paginator.count }}</span> service{{ page_obj.paginator.count|pluralize }} to explore</p>{% if request.user.is_authenticated and request.user.role == 'freelancer' %}<a class="market-create-link" href="{% url 'marketplace:gig_create' %}">Offer a service <span>↗</span></a>{% else %}<a class="market-create-link" href="{% url 'accounts:signup' %}">Offer your skills <span>↗</span></a>{% endif %}</div>
+  <div class="market-results-head"><p><span class="result-count">{{ page_obj.paginator.count }}</span> service{{ page_obj.paginator.count|pluralize }} to explore</p>{% if request.user.is_authenticated and request.user.role == 'freelancer' %}<a class="market-create-link" href="{% url 'marketplace:gig_create' %}">Offer a service</a>{% else %}<a class="market-create-link" href="{% url 'accounts:signup' %}">Publish a service</a>{% endif %}</div>
   {% if page_obj.object_list %}
     <div class="gig-grid">
       {% for gig in page_obj %}
@@ -24,14 +25,14 @@
         <a class="gig-card-link" href="{% url 'marketplace:gig_detail' slug=gig.slug %}" aria-label="View {{ gig.title }} by {{ gig.freelancer.display_name }}"></a>
         <div class="gig-card-top"><span class="category-label">{{ gig.category.name }}</span></div>
         <h2>{{ gig.title }}</h2><p class="gig-excerpt">{{ gig.description|truncatewords:24 }}</p>
-        <div class="gig-byline"><span class="avatar-mark">{{ gig.freelancer.display_name|first|upper }}</span><span><small>Independent {{ gig.freelancer.get_role_display|lower }}</small><b>{{ gig.freelancer.display_name }}</b></span></div>
-        <div class="gig-card-bottom"><span>From <strong>{{ gig.currency }} {{ gig.starting_price|floatformat:2 }}</strong></span><span>{{ gig.delivery_days }} day{{ gig.delivery_days|pluralize }} <i>↗</i></span></div>
+        <div class="gig-byline"><span class="avatar-mark">{{ gig.freelancer.display_name|first|upper }}</span><span><small>Offered by</small><b>{{ gig.freelancer.display_name }}</b></span></div>
+        <div class="gig-card-bottom"><span>From <strong>{{ gig.currency }} {{ gig.starting_price|floatformat:2 }}</strong></span><span>{{ gig.delivery_days }} day{{ gig.delivery_days|pluralize }}</span></div>
       </article>
       {% endfor %}
     </div>
-    {% if page_obj.has_other_pages %}<nav class="pagination" aria-label="Marketplace pages">{% if page_obj.has_previous %}<a href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</nav>{% endif %}
+    {% if page_obj.has_other_pages %}<nav class="pagination" aria-label="Marketplace pages">{% if page_obj.has_previous %}<a href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
   {% else %}
-    <div class="market-empty"><span class="empty-rule" aria-hidden="true"></span><h2>No services match just yet.</h2><p>Try another search or clear your filters. New listings will appear here as freelancers publish them.</p>{% if request.GET %}<a class="text-button" href="{% url 'marketplace:gig_list' %}">Clear filters <span>↗</span></a>{% elif request.user.is_authenticated and request.user.role == 'freelancer' %}<a class="primary-button" href="{% url 'marketplace:gig_create' %}">Publish the first service <span>↗</span></a>{% endif %}</div>
+    <div class="market-empty"><span class="empty-rule" aria-hidden="true"></span><h2>No services match just yet.</h2><p>Try another search or clear your filters. New listings will appear here as freelancers publish them.</p>{% if request.GET %}<a class="text-button" href="{% url 'marketplace:gig_list' %}">Clear filters</a>{% elif request.user.is_authenticated and request.user.role == 'freelancer' %}<a class="primary-button" href="{% url 'marketplace:gig_create' %}">Publish the first service</a>{% endif %}</div>
   {% endif %}
 </section>
 {% endblock %}

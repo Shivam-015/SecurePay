@@ -1,59 +1,68 @@
 {% load static %}
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>{% block title %}SecurePay — work, with trust{% endblock %}</title>
-  <script>
-    (() => {
-      const saved = localStorage.getItem('securepay-theme');
-      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (systemDark ? 'dark' : 'light');
-    })();
-  </script>
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
-  <script src="{% static 'js/site.js' %}" defer></script>
+  <meta name="description" content="SecurePay is a freelance marketplace demo: agree scope and milestones in a contract and keep a verifiable record of the work.">
+  <title>{% block title %}SecurePay | Clear terms for independent work{% endblock %}</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=stitch1">
+  <script src="{% static 'js/site.js' %}?v=stitch1" defer></script>
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="site-shell">
     <header class="topbar">
-      <a class="wordmark" href="{% url 'accounts:home' %}" aria-label="SecurePay home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>securepay<span class="wordmark-period">.</span></span>
-      </a>
-      <nav class="topbar-actions" aria-label="Main navigation">
-        <a class="nav-link" href="{% url 'marketplace:gig_list' %}">Explore services</a>
-        {% if request.user.is_authenticated %}
-          <a class="nav-link" href="{% url 'contracts:contract_list' %}">My contracts</a>
-          <a class="nav-link notification-nav" href="{% url 'notifications:inbox' %}" aria-label="Notifications{% if unread_notification_count %}, {{ unread_notification_count }} unread{% endif %}">Activity{% if unread_notification_count %}<span class="notification-count">{{ unread_notification_count }}</span>{% endif %}</a>
-          <a class="nav-link notification-nav" href="{% url 'messaging:inbox' %}" aria-label="Messages{% if unread_message_count %}, {{ unread_message_count }} unread{% endif %}">Messages{% if unread_message_count %}<span class="notification-count">{{ unread_message_count }}</span>{% endif %}</a>
-          <a class="nav-link" href="{% url 'invoices:invoice_list' %}">Invoices</a>
-          {% if request.user.is_staff %}<a class="nav-link" href="{% url 'disputes:queue' %}">Disputes</a>{% endif %}
-          <a class="nav-link" href="{% url 'accounts:dashboard' %}">Your workspace</a>
-          <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">{% csrf_token %}<button class="nav-link button-link" type="submit">Sign out</button></form>
-        {% else %}
-          <a class="nav-link" href="{% url 'accounts:login' %}">Sign in</a>
-          <a class="nav-cta" href="{% url 'accounts:signup' %}">Join SecurePay <span aria-hidden="true">↗</span></a>
-        {% endif %}
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
-        </button>
-      </nav>
+      <div class="topbar-inner">
+        <a class="wordmark" href="{% url 'accounts:home' %}" aria-label="SecurePay home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="wordmark-text">SecurePay</span>
+        </a>
+        <nav class="pill-nav" id="site-nav" aria-label="Main navigation">
+          {% if request.user.is_authenticated %}
+            <a class="pill-link" href="{% url 'accounts:dashboard' %}"{% if request.path == '/workspace/' %} aria-current="page"{% endif %}>Workspace</a>
+            <a class="pill-link" href="{% url 'contracts:contract_list' %}"{% if '/contracts' in request.path %} aria-current="page"{% endif %}>My contracts</a>
+            <a class="pill-link" href="{% url 'marketplace:gig_list' %}"{% if '/marketplace' in request.path %} aria-current="page"{% endif %}>Marketplace</a>
+            <a class="pill-link" href="{% url 'messaging:inbox' %}"{% if '/messages' in request.path %} aria-current="page"{% endif %} aria-label="Messages{% if unread_message_count %}, {{ unread_message_count }} unread{% endif %}">Messages{% if unread_message_count %}<span class="notification-count">{{ unread_message_count }}</span>{% endif %}</a>
+            <a class="pill-link" href="{% url 'invoices:invoice_list' %}"{% if '/invoices' in request.path %} aria-current="page"{% endif %}>Invoices</a>
+            {% if request.user.is_staff %}<a class="pill-link" href="{% url 'disputes:queue' %}"{% if '/disputes' in request.path %} aria-current="page"{% endif %}>Disputes</a>{% endif %}
+            <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">{% csrf_token %}<button class="pill-link" type="submit">Sign out</button></form>
+          {% else %}
+            <a class="pill-link" href="{% url 'marketplace:gig_list' %}"{% if '/marketplace' in request.path %} aria-current="page"{% endif %}>Browse services</a>
+            <a class="pill-link" href="{% url 'accounts:login' %}"{% if request.path == '/login/' %} aria-current="page"{% endif %}>Sign in</a>
+            <a class="pill-cta" href="{% url 'accounts:signup' %}">Create account</a>
+          {% endif %}
+        </nav>
+        <div class="topbar-tools">
+          {% if request.user.is_authenticated %}
+          <a class="bell" href="{% url 'notifications:inbox' %}" aria-label="Activity{% if unread_notification_count %}, {{ unread_notification_count }} unread{% endif %}"><span class="icon" aria-hidden="true">notifications</span>{% if unread_notification_count %}<span class="bell-dot" aria-hidden="true"></span>{% endif %}</a>
+          {% endif %}
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu"><span class="icon" aria-hidden="true">menu</span></button>
+        </div>
+      </div>
     </header>
+    {% block hero %}{% endblock %}
+    <div class="{% block stage_class %}stage-plain{% endblock %}">
     {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
-    <main>{% block content %}{% endblock %}</main>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+    </div>
     <footer class="site-footer">
-      <a class="footer-wordmark" href="{% url 'accounts:home' %}">securepay<span>.</span></a>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="{% url 'marketplace:gig_list' %}">Services</a>
-        {% if request.user.is_authenticated %}<a href="{% url 'contracts:contract_list' %}">Contracts</a>{% else %}<a href="{% url 'accounts:login' %}">Sign in</a>{% endif %}
-      </nav>
-      <small class="footer-note">College project · Demo payments only</small>
-      <button type="button" class="footer-top-link" data-back-to-top>Back to top ↑</button>
+      <div class="footer-inner">
+        <div class="footer-top">
+          <a class="wordmark" href="{% url 'accounts:home' %}" aria-label="SecurePay home"><span class="brand-mark" aria-hidden="true"></span><span class="wordmark-text">SecurePay</span></a>
+          <nav class="pill-nav footer-nav" aria-label="Footer navigation">
+            <a class="pill-link" href="{% url 'marketplace:gig_list' %}">Services</a>
+            {% if request.user.is_authenticated %}<a class="pill-link" href="{% url 'contracts:contract_list' %}">Contracts</a>{% else %}<a class="pill-link" href="{% url 'accounts:login' %}">Sign in</a>{% endif %}
+          </nav>
+          <button type="button" class="footer-top-link" data-back-to-top>Back to top</button>
+        </div>
+      </div>
     </footer>
   </div>
 </body>
