@@ -36,3 +36,14 @@ class VerificationEmailForm(forms.Form):
         label='Email address',
         widget=forms.EmailInput(attrs={'autocomplete': 'email', 'placeholder': 'you@example.com'}),
     )
+
+
+class SocialSignupForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ('display_name', 'role')
+        widgets = {'display_name': forms.TextInput(attrs={'autocomplete': 'name'}), 'role': forms.RadioSelect}
+
+
+class SocialLinkForm(forms.Form):
+    password = forms.CharField(strip=False, widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}))

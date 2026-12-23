@@ -13,6 +13,7 @@ from messaging.models import Message
 from notifications.models import Notification
 from reviews.models import Review
 
+from .models import User
 from .forms import EmailAuthenticationForm, SignUpForm, VerificationEmailForm
 from .services import send_email_verification, verify_email_token
 

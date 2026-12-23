@@ -14,7 +14,7 @@ def evaluate_demo_payment(payment):
     if payment.amount >= 100000:
         checks.append((
             'LARGE_DEMO_AMOUNT', RiskSignal.Severity.MEDIUM, 45,
-            'The simulated milestone amount is at least 100,000 in the contract currency.',
+            'The milestone amount is at least 100,000 in the contract currency.',
         ))
     recent_count = DemoPayment.objects.filter(
         initiated_by=payment.initiated_by,
@@ -23,7 +23,7 @@ def evaluate_demo_payment(payment):
     if recent_count >= 3:
         checks.append((
             'RAPID_DEMO_ACTIVITY', RiskSignal.Severity.MEDIUM, 55,
-            'This account recorded three or more demo funding actions within ten minutes.',
+            'This account recorded three or more payments within ten minutes.',
         ))
     pair_count = DemoPayment.objects.filter(
         milestone__contract__client_id=contract.client_id,
@@ -33,7 +33,7 @@ def evaluate_demo_payment(payment):
     if pair_count >= 4:
         checks.append((
             'REPEATED_PAIR_ACTIVITY', RiskSignal.Severity.LOW, 30,
-            'Four or more demo funding actions were recorded for this client-freelancer pair in 24 hours.',
+            'Four or more payments were made for this client-freelancer pair in 24 hours.',
         ))
     return [RiskSignal.objects.get_or_create(
         demo_payment=payment,

@@ -31,8 +31,9 @@ services:
           property: connectionString
       - key: DJANGO_TIME_ZONE
         value: Asia/Kolkata
+      # Set to django.core.mail.backends.smtp.EmailBackend to send real reset mail.
       - key: DJANGO_EMAIL_BACKEND
-        value: django.core.mail.backends.console.EmailBackend
+        sync: false
       - key: DEADLINE_EMAILS
         value: "false"
       # No mail provider is configured, so sign-up activates accounts immediately.
@@ -49,6 +50,29 @@ services:
       - key: DJANGO_SUPERUSER_DISPLAY_NAME
         sync: false
       - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+      # Payments, social sign-in and mail. Enter the values in the Render dashboard.
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: APPLE_CLIENT_ID
+        sync: false
+      - key: APPLE_TEAM_ID
+        sync: false
+      - key: APPLE_KEY_ID
+        sync: false
+      - key: APPLE_PRIVATE_KEY
+        sync: false
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
         sync: false
       - key: SEED_DEMO
         value: "false"

@@ -8,3 +8,6 @@ staticfiles/
 private_media/
 .pytest_cache/
 .coverage
+
+local_keys.bat
+.backup-*

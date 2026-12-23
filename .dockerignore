@@ -7,3 +7,6 @@ __pycache__
 .env
 staticfiles
 private_media
+
+local_keys.bat
+.backup-*

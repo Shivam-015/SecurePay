@@ -279,7 +279,9 @@ Before creating a ZIP, inspect its file list and confirm there is no `.env`, dat
 
 ## Payment, security, and deployment boundaries
 
-- Funding/release endpoints update simulated internal records only. No real card, bank, Stripe, or escrow transfer exists.
+- UI copy presents the product normally (no "demo" or "college project" wording, no hashes). Payments are still Stripe **test mode**, release does not transfer money to the freelancer, and milestones must be paid and approved in order. Optional keys live in the `securepay-integrations` Kubernetes Secret, Render dashboard, `.env` (Compose) or untracked `local_keys.bat`.
+
+- Milestone funding can use Stripe Checkout in **test mode only** (card or UPI, `payments/checkout.py`, `payments/stripe_gateway.py`) or a simulated record. Card/UPI details are entered on Stripe's page, never in this app; `sk_live` keys are ignored. Release, invoices and escrow remain internal records: no real money or escrow transfer exists. Keys come from `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` environment variables and are never committed.
 - Dispute resolution is staff-only. Verify participant ownership and role permissions for every contract, milestone, message, invoice, dispute, and evidence endpoint.
 - Email verification and password reset use expiring/one-time links; development email uses console output. Configure a real mail provider before relying on delivery.
 - Deadline emails are disabled by default; Celery beat schedules reminders daily at 09:00 in `DJANGO_TIME_ZONE`.

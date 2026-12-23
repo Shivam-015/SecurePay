@@ -150,6 +150,7 @@ class SubmissionSerializer(serializers.ModelSerializer):
 
 class MessageSerializer(serializers.ModelSerializer):
     sender_name = serializers.CharField(source='sender.display_name', read_only=True)
+    body = serializers.CharField(max_length=4000)
 
     class Meta:
         model = Message

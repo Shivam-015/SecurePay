@@ -7,7 +7,7 @@ from django.db import models
 
 def invoice_number():
     from django.utils import timezone
-    return f'DEMO-{timezone.now():%Y}-{uuid.uuid4().hex[:10].upper()}'
+    return f'INV-{timezone.now():%Y}-{uuid.uuid4().hex[:10].upper()}'
 
 
 class Invoice(models.Model):

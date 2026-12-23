@@ -23,7 +23,7 @@ from marketplace.models import Gig
 from messaging.models import Conversation, Message
 from notifications.models import Notification
 from notifications.services import notify_contract_counterparty
-from payments.services import simulate_funding, simulate_release
+from payments.services import simulate_release
 from reviews.models import Review
 
 from .serializers import (
@@ -136,17 +136,10 @@ def contract_action(request, contract_id):
 
 
 @api_view(('POST',))
-def milestone_fund(request, milestone_id):
-    milestone = get_object_or_404(Milestone.objects.filter(Q(contract__client=request.user) | Q(contract__freelancer=request.user)), pk=milestone_id)
-    payment = simulate_funding(milestone_id=milestone.pk, actor=request.user)
-    return Response({'reference': str(payment.reference), 'amount': payment.amount, 'currency': payment.currency, 'status': payment.get_status_display(), 'demo_only': True}, status=status.HTTP_201_CREATED)
-
-
-@api_view(('POST',))
 def milestone_release(request, milestone_id):
     milestone = get_object_or_404(Milestone.objects.filter(Q(contract__client=request.user) | Q(contract__freelancer=request.user)), pk=milestone_id)
     payment = simulate_release(milestone_id=milestone.pk, actor=request.user)
-    return Response({'reference': str(payment.reference), 'status': payment.get_status_display(), 'demo_only': True})
+    return Response({'reference': str(payment.reference), 'status': payment.get_status_display()})
 
 
 @api_view(('POST',))

@@ -16,6 +16,8 @@
       <button class="primary-button form-submit" type="submit">Create account</button>
       {% if require_email_verification %}<p class="legal-note">We’ll send a one-time link to verify your email before you can sign in.</p>{% endif %}
     </form>
+    {% include 'accounts/_social_buttons.html' %}
+    <p class="form-switch"><a href="{% url 'accounts:password_reset' %}">Forgot your password?</a></p>
     <p class="form-switch">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a>{% if require_email_verification %}, <a href="{% url 'accounts:resend_verification' %}">Resend verification</a>{% endif %}</p>
   </div>
 </section>

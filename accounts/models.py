@@ -43,3 +43,18 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+
+class SocialAccount(models.Model):
+    """A Google or Apple identity connected to a SecurePay account."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='social_accounts')
+    provider = models.CharField(max_length=10)
+    subject = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=('provider', 'subject'), name='social_provider_subject_unique')]
+
+    def __str__(self):
+        return f'{self.provider} for {self.user_id}'
