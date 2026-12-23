@@ -14,7 +14,7 @@
     <div class="hero-anchors">
       <div class="hero-anchor-copy">
         <p class="hero-tag"><span class="icon" aria-hidden="true">verified</span><span>SecurePay Ledger</span></p>
-        <p>Every agreed step is written to a SHA-256 chain. Demo payments only, no real money moves.</p>
+        <p>Every agreed step is saved in one history that both sides can see.</p>
         <div class="hero-actions">
           <a class="light-button" href="{% url 'marketplace:gig_list' %}">Browse services</a>
           <a class="hero-link" href="{% url 'accounts:signup' %}">Create an account</a>
@@ -22,7 +22,7 @@
       </div>
       <a class="hero-sample" href="#ledger">
         <div class="hero-sample-head"><span class="hero-sample-id">CON-2026-0142</span><span class="verified-pill"><span class="icon" aria-hidden="true">verified</span>Verified</span></div>
-        <p>Sample contract, illustrative values only. Agreement fingerprint and event chain match.</p>
+        <p>Website project, three milestones. History unchanged.</p>
         <span class="hero-sample-link">Inspect sample ledger</span>
       </a>
     </div>
@@ -32,28 +32,27 @@
 {% block content %}
 <section class="home-ledger" id="ledger">
   <div class="home-ledger-copy">
-    <h2>Every step of a contract is written to a chain you can check.</h2>
-    <p>When a proposal is created, SecurePay fingerprints the parties, scope, terms, total and milestones with SHA-256. Each later event, such as acceptance, funding, delivery and release, is linked to the one before it. Either party can verify the chain and download it as a JSON evidence record.</p>
-    <p class="home-ledger-limit">This check confirms whether stored contract history was altered after recording. It is not a digital signature or an independent timestamp.</p>
+    <h2>One clear history for every contract.</h2>
+    <p>From the first proposal to the last payment, each step is recorded with who did it and when. Either side can open it or download a copy.</p>
   </div>
   <figure class="home-ledger-sample">
     <figcaption>Example contract, illustrative values only</figcaption>
     <ol>
-      <li><b>Proposal created</b><span>Agreement fingerprint 7c1e9a40…</span></li>
-      <li><b>Proposal accepted</b><span>Accepted plan matches the fingerprint</span></li>
-      <li><b>Milestone 1 funded (demo)</b><span>INR 5,000.00, simulated record</span></li>
-      <li><b>Delivery v1 submitted</b><span>Event hash 3fa2c8d1…</span></li>
-      <li><b>Milestone 1 released (demo)</b><span>Invoice issued</span></li>
+      <li><b>Proposal sent</b><span>Scope, price and dates agreed in one place</span></li>
+      <li><b>Proposal accepted</b><span>Both sides work from the same plan</span></li>
+      <li><b>Milestone 1 paid</b><span>INR 5,000.00 by UPI</span></li>
+      <li><b>Work delivered</b><span>Client reviews and can ask for changes</span></li>
+      <li><b>Milestone 1 approved</b><span>Invoice created</span></li>
     </ol>
-    <p class="home-ledger-verdict">Agreement fingerprint and event chain verified.</p>
+    <p class="home-ledger-verdict">History unchanged since it was recorded.</p>
   </figure>
 </section>
 
 <section class="home-roles">
   <div class="home-roles-head"><h2>Built for every party in the contract</h2><p>Each role sees only the actions that belong to it.</p></div>
   <div class="home-roles-grid">
-    <article class="role-card"><span class="role-tag">Client</span><h3>Hire with milestones</h3><p>Find a service, propose a contract with amounts and target dates, record demo funding, then approve each delivery or ask for changes.</p></article>
-    <article class="role-card"><span class="role-tag">Freelancer</span><h3>Deliver in versions</h3><p>Publish a service, accept or decline proposals, and submit text, a link or a file for each milestone. Collect reviews and demo invoices as contracts complete.</p></article>
+    <article class="role-card"><span class="role-tag">Client</span><h3>Hire with milestones</h3><p>Find a service, propose a contract with amounts and target dates, pay each milestone by card or UPI, then approve each delivery or ask for changes.</p></article>
+    <article class="role-card"><span class="role-tag">Freelancer</span><h3>Deliver in versions</h3><p>Publish a service, accept or decline proposals, and submit text, a link or a file for each milestone. Collect reviews and invoices as contracts complete.</p></article>
     <article class="role-card"><span class="role-tag">Staff reviewer</span><h3>Resolve disputes</h3><p>When delivery and agreement do not match, staff review the case with the contract record and close it with a written decision.</p></article>
   </div>
 </section>

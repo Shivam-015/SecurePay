@@ -209,6 +209,26 @@ DEADLINE_EMAILS = os.environ.get('DEADLINE_EMAILS', 'false').lower() == 'true'
 # When false, new accounts are active immediately and no verification email is sent.
 # Keep true wherever real email delivery is configured.
 REQUIRE_EMAIL_VERIFICATION = env_bool('REQUIRE_EMAIL_VERIFICATION', True)
+# Real email delivery (for password reset). Set DJANGO_EMAIL_BACKEND to
+# django.core.mail.backends.smtp.EmailBackend and fill these in.
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'localhost')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT') or 587)
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
+EMAIL_TIMEOUT = 20
+
+# Google and Apple sign-in. Empty values mean "not set up".
+GOOGLE_CLIENT_ID = os.environ.get('GOOGLE_CLIENT_ID', '').strip()
+GOOGLE_CLIENT_SECRET = os.environ.get('GOOGLE_CLIENT_SECRET', '').strip()
+APPLE_CLIENT_ID = os.environ.get('APPLE_CLIENT_ID', '').strip()
+APPLE_TEAM_ID = os.environ.get('APPLE_TEAM_ID', '').strip()
+APPLE_KEY_ID = os.environ.get('APPLE_KEY_ID', '').strip()
+APPLE_PRIVATE_KEY = os.environ.get('APPLE_PRIVATE_KEY', '').replace('\\n', '\n').strip()
+
+# Stripe TEST MODE only (live keys are ignored). Leave empty to hide card/UPI buttons.
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '').strip()
+STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '').strip()
 CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://127.0.0.1:6379/0')
 CELERY_TIMEZONE = os.environ.get('CELERY_TIMEZONE', TIME_ZONE)
 CELERY_TASK_IGNORE_RESULT = True

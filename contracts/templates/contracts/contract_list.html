@@ -6,7 +6,7 @@
   <div class="contracts-page-heading"><div><h1>My contracts</h1><p>Track proposals and milestones, review submitted work, and open each contract's ledger.</p></div><a class="primary-button" href="{% url 'marketplace:gig_list' %}"><span class="icon" aria-hidden="true">add</span>New contract from marketplace</a></div>
   {% if contracts %}<div class="table-card"><div class="table-scroll"><table class="data-table">
     <caption class="visually-hidden">Your contracts</caption>
-    <thead><tr><th scope="col">Contract ID</th><th scope="col">Project and party</th><th scope="col">Milestones</th><th scope="col">Status</th><th scope="col" class="num-cell">Total (demo)</th><th scope="col" class="num-cell">Action</th></tr></thead>
+    <thead><tr><th scope="col">Contract ID</th><th scope="col">Project and party</th><th scope="col">Milestones</th><th scope="col">Status</th><th scope="col" class="num-cell">Total</th><th scope="col" class="num-cell">Action</th></tr></thead>
     <tbody>{% for contract in contracts %}
       <tr>
         <td class="id-cell">CON-{{ contract.proposed_at|date:'Y' }}-{{ contract.pk|stringformat:'04d' }}</td>

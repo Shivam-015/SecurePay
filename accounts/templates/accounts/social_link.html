@@ -1,0 +1,11 @@
+{% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
+{% block title %}Connect {{ label }} | SecurePay{% endblock %}
+{% block content %}
+<section class="auth-layout"><div class="auth-panel"><h1>Connect {{ label }}</h1><p class="form-subtitle">{{ email }} already has an account. Enter its password once to connect {{ label }}.</p>
+  <form method="post" class="account-form" novalidate>{% csrf_token %}
+    <div class="field"><label for="id_password">Password</label>{{ form.password }}{% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}<a class="form-help-link" href="{% url 'accounts:password_reset' %}">Forgot your password?</a></div>
+    <button class="primary-button form-submit" type="submit">Connect and sign in</button>
+  </form>
+</div></section>
+{% endblock %}

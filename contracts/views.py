@@ -15,6 +15,7 @@ from auditlog.services import agreement_fingerprint, build_contract_evidence, re
 from notifications.services import notify_contract_counterparty
 from reviews.models import Review
 
+from payments import stripe_gateway
 from .forms import ContractProposalForm, ContractResponseForm, MilestonePlanFormSet, RevisionForm, SubmissionForm
 from .models import Contract, Milestone, Submission
 from .services import request_revision, respond_to_proposal, submit_milestone, withdraw_proposal
@@ -92,14 +93,25 @@ def contract_detail(request, pk):
             milestone.dispute_record = milestone.dispute
         except Milestone.dispute.RelatedObjectDoesNotExist:
             milestone.dispute_record = None
+    milestones = {milestone.pk: milestone for milestone in contract.milestones.all()}
+    unreleased = None
+    for milestone in contract.milestones.all():
+        milestone.blocked_by = unreleased
+        if unreleased is None and milestone.status != Milestone.Status.RELEASED:
+            unreleased = milestone.sequence
+    audit_events = list(contract.audit_events.select_related('actor').all())
+    for event in audit_events:
+        milestone = milestones.get(event.payload.get('milestone_id'))
+        event.milestone_title = milestone.title if milestone else ''
     response_form = ContractResponseForm()
     return render(request, 'contracts/contract_detail.html', {
         'contract': contract,
         'response_form': response_form,
         'revision_form': RevisionForm(),
-        'audit_events': contract.audit_events.select_related('actor').all(),
+        'audit_events': audit_events,
         'contract_evidence': build_contract_evidence(contract),
         'has_reviewed': Review.objects.filter(contract=contract, reviewer=request.user).exists(),
+        'stripe_enabled': stripe_gateway.is_enabled() and contract.currency == 'INR',
     })
 
 

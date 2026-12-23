@@ -55,9 +55,9 @@ def submit_milestone(*, milestone_id, actor, values):
     if milestone.contract.status not in (Contract.Status.ACCEPTED, Contract.Status.IN_PROGRESS):
         raise ValidationError('This contract is not active.')
     if milestone.status not in (Milestone.Status.FUNDED, Milestone.Status.REVISION_REQUESTED):
-        raise ValidationError('This milestone must be demo funded before work can be submitted.')
+        raise ValidationError('This milestone must be paid before work can be submitted.')
     if not milestone.payments.filter(status='funded').exists():
-        raise ValidationError('No demo funding record exists for this milestone.')
+        raise ValidationError('No payment exists for this milestone.')
     version = (milestone.submissions.aggregate(last=Max('version'))['last'] or 0) + 1
     submission = Submission(milestone=milestone, submitted_by=actor, version=version, **values)
     submission.save()

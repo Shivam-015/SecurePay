@@ -59,6 +59,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: securepay-config
+            - secretRef:
+                name: securepay-integrations
+                optional: true
           env:
             - name: DJANGO_SECRET_KEY
               valueFrom:
@@ -160,6 +163,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: securepay-config
+            - secretRef:
+                name: securepay-integrations
+                optional: true
           env:
             - name: DJANGO_SECRET_KEY
               valueFrom:
@@ -229,6 +235,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: securepay-config
+            - secretRef:
+                name: securepay-integrations
+                optional: true
           env:
             - name: DJANGO_SECRET_KEY
               valueFrom:

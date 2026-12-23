@@ -71,10 +71,10 @@ def resolve_dispute(*, dispute_id, actor, outcome, resolution_note):
     contract = dispute.contract
     if outcome == Dispute.Outcome.RELEASE_DEMO:
         if dispute.previous_milestone_status != Milestone.Status.SUBMITTED:
-            raise ValidationError('A demo payment can only be marked released when the dispute was opened after a delivery submission.')
+            raise ValidationError('Payment can only be released when the dispute was opened after a delivery submission.')
         payment = milestone.payments.select_for_update().filter(status=DemoPayment.Status.FUNDED).first()
         if not payment:
-            raise ValidationError('No funded demo payment is available to release.')
+            raise ValidationError('There is no payment to release.')
         payment.status = DemoPayment.Status.RELEASED
         payment.released_at = timezone.now()
         payment.save(update_fields=('status', 'released_at'))

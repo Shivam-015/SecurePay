@@ -81,12 +81,12 @@ class Milestone(models.Model):
     )
     due_date = models.DateField()
     class Status(models.TextChoices):
-        AWAITING_FUNDING = 'awaiting_funding', 'Awaiting demo funding'
-        FUNDED = 'funded', 'Demo funded'
+        AWAITING_FUNDING = 'awaiting_funding', 'Awaiting payment'
+        FUNDED = 'funded', 'Paid'
         SUBMITTED = 'submitted', 'Work submitted'
         REVISION_REQUESTED = 'revision_requested', 'Changes requested'
         DISPUTED = 'disputed', 'In dispute'
-        RELEASED = 'released', 'Demo payment released'
+        RELEASED = 'released', 'Payment released'
 
     status = models.CharField(max_length=24, choices=Status.choices, default=Status.AWAITING_FUNDING)
     submitted_at = models.DateTimeField(null=True, blank=True)

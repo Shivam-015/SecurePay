@@ -36,7 +36,7 @@ class RiskSignal(models.Model):
     @property
     def display_rule(self):
         return {
-            'LARGE_DEMO_AMOUNT': 'Large simulated milestone amount',
-            'RAPID_DEMO_ACTIVITY': 'Rapid simulated funding activity',
+            'LARGE_DEMO_AMOUNT': 'Large milestone amount',
+            'RAPID_DEMO_ACTIVITY': 'Many payments in a short time',
             'REPEATED_PAIR_ACTIVITY': 'Repeated activity between a participant pair',
         }.get(self.rule_code, self.rule_code.replace('_', ' ').capitalize())

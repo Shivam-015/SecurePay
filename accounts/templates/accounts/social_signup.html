@@ -1,0 +1,14 @@
+{% extends 'accounts/base.html' %}
+{% block stage_class %}stage{% endblock %}
+{% block title %}Finish your account | SecurePay{% endblock %}
+{% block content %}
+<section class="auth-layout signup-layout"><div class="auth-panel"><h1>One more step</h1><p class="form-subtitle">{{ email }}</p>
+  <form method="post" class="account-form" novalidate>{% csrf_token %}
+    <div class="field"><label for="id_display_name">Your name</label>{{ form.display_name }}{% for error in form.display_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    <fieldset class="role-field"><legend>How will you use SecurePay?</legend><div class="role-options">
+      {% for radio in form.role %}<label class="role-option" for="{{ radio.id_for_label }}">{{ radio.tag }}<span class="role-copy"><b>{{ radio.choice_label }}</b><small>{% if radio.data.value == 'client' %}I want to hire for a project{% else %}I offer freelance services{% endif %}</small></span></label>{% endfor %}
+    </div>{% for error in form.role.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</fieldset>
+    <button class="primary-button form-submit" type="submit">Create account</button>
+  </form>
+</div></section>
+{% endblock %}

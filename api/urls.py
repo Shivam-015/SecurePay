@@ -14,7 +14,6 @@ urlpatterns = [
     path('contracts/<int:pk>/evidence/', views.ContractEvidenceView.as_view(), name='contract-evidence'),
     path('contracts/<int:contract_id>/action/', views.contract_action, name='contract-action'),
     path('contracts/<int:contract_id>/messages/', views.ContractMessagesView.as_view(), name='contract-messages'),
-    path('milestones/<int:milestone_id>/fund/', views.milestone_fund, name='milestone-fund'),
     path('milestones/<int:milestone_id>/submit/', views.milestone_submit, name='milestone-submit'),
     path('milestones/<int:milestone_id>/revision/', views.milestone_revision, name='milestone-revision'),
     path('milestones/<int:milestone_id>/release/', views.milestone_release, name='milestone-release'),

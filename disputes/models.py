@@ -18,7 +18,7 @@ class Dispute(models.Model):
         DISMISSED = 'dismissed', 'Dismissed'
 
     class Outcome(models.TextChoices):
-        RELEASE_DEMO = 'release_demo', 'Mark demo payment released'
+        RELEASE_DEMO = 'release_demo', 'Release payment to freelancer'
         RETURN_TO_WORK = 'return_to_work', 'Return milestone to work'
         DISMISS = 'dismiss', 'Dismiss and restore previous state'
 
