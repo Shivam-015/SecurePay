@@ -39,7 +39,8 @@ class AttachmentTests(TestCase):
         self.assertContains(self.client.get(self.url), 'brief.pdf')
         response = self.client.get(link)
         self.assertIn('attachment', response['Content-Disposition'])
-        response.close()
+        # Read the body instead of calling close(): a direct close() drops the PostgreSQL test connection.
+        self.assertEqual(b''.join(response.streaming_content), b'%PDF-1.4 test')
         self.client.force_login(self.other)
         self.assertEqual(self.client.get(link).status_code, 404)
 
