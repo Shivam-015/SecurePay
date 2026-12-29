@@ -41,7 +41,7 @@ Keep business rules in service/model layers rather than duplicating them in view
 ## Secrets and environment
 
 - `.env` and secret values must never be committed, pasted into chat, or included in a distributable ZIP.
-- `.env.example` is a template, not a source of real credentials. The Django application does not automatically load `.env` for bare `runserver`; export variables in the shell or use Compose `env_file`.
+- `.env.example` is a template, not a source of real credentials. `manage.py` loads `.env` for local commands, skipping `DB_*` and `CELERY_*` (Docker-only); variables already set in the shell win. Compose passes the whole file through `env_file`.
 - Compose requires `DJANGO_SECRET_KEY` and `DB_PASSWORD`. Use long, unique random values for local environments.
 - Kubernetes uses Secret `securepay-secrets` in namespace `securepay`, with keys `DJANGO_SECRET_KEY`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`. The Secret is created once per cluster and is intentionally not in Git.
 - Never print secret contents. `kubectl describe secret` lists key names and sizes without revealing values.
